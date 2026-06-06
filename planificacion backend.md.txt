@@ -1,0 +1,24 @@
+Actúa como un Arquitecto de Software Senior. Estoy desarrollando el backend de una aplicación web de AgTech para agricultores y necesito que diseñes la arquitectura base, el esquema de la base de datos y los endpoints clave usando un stack ligero.
+
+No te preocupes por el frontend por ahora, nos enfocaremos 100% en un backend robusto y limpio.
+
+### Stack Tecnológico:
+- Framework: Hono (Node.js/Bun)
+- ORM: Drizzle ORM
+- Base de Datos: SQLite (almacenamiento local en archivo)
+- API de Cultivos: Trefle.io API (Token activo: 'usr-gYCAOnVwjiYNsHmgcI9yjTS4QCdFiu9G6bnO6rscrVM')
+- Datos Satelitales: openEO / CHIRPS y procesamiento GeoTIFF (NDBI).
+
+### Requerimientos del Sistema:
+1. Autenticación: Registro e inicio de sesión básico para los agricultores.
+2. Terrenos y Perímetros: El usuario registra su terreno. El perímetro del terreno se guardará como un string de texto en formato GeoJSON dentro de SQLite para evitar dependencias complejas de GIS por ahora.
+3. Sub-parcelas: Dentro del terreno, el usuario marca zonas para cultivos específicos (ej. "Zona A: Plátano", "Zona B: Tomate").
+4. Integración con Trefle: Al buscar un cultivo, el backend consulta a Trefle usando el token provisto, extrae los datos óptimos de crecimiento (temperatura, pH, etc.) y los guarda en la base de datos local.
+5. Módulo de Alertas/Satélite: Endpoints preparados para recibir datos climáticos (como la precipitación de CHIRPS mediante openEO) o procesar capas GeoTIFF para generar alertas si las condiciones no son aptas.
+
+### Lo que necesito en tu primera respuesta:
+1. Esquema de Base de Datos (Drizzle ORM para SQLite): El archivo `schema.ts` con las tablas `users`, `plots` (terrenos con el campo de texto para GeoJSON), `crop_zones` y `crop_metadata` (para almacenar los datos que devuelve Trefle).
+2. Estructura de Rutas en Hono: La definición de los endpoints principales (`/api/auth`, `/api/plots`, `/api/crops`, `/api/satellite`).
+3. Servicio de Trefle: Una función en TypeScript que haga el fetch a Trefle con el token provisto, busque un cultivo (ej: "platano") y guarde sus requerimientos en la base de datos.
+
+Por favor, provee código limpio, modular y estructurado en TypeScript.
